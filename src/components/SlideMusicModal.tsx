@@ -125,10 +125,9 @@ export function SlideMusicModal({
         aria-labelledby="slide-music-title"
         className="flex max-h-[88vh] w-full max-w-[440px] flex-col overflow-hidden rounded-[22px] border-[1.5px] border-[#C49A45] bg-[#FFFBF2] text-[#2C1618] shadow-[0_24px_64px_rgba(62,16,24,0.34)]"
       >
-        {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#C49A45]/30 bg-gradient-to-r from-[#7A1828] to-[#982236] px-5 py-4 text-[#FFFBF2]">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E7C981]/60 bg-[#FFFBF2]/12">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E7C981]/60 bg-[#FFFBF2]/15">
               <Music className="h-4 w-4 text-[#F2D99B]" />
             </div>
             <div>
@@ -150,7 +149,6 @@ export function SlideMusicModal({
           </button>
         </div>
 
-        {/* Volume Bar */}
         <div className="flex items-center gap-3 border-b border-[#C49A45]/25 bg-[#F6ECDC] px-5 py-2.5">
           <button
             type="button"
@@ -179,7 +177,6 @@ export function SlideMusicModal({
           </span>
         </div>
 
-        {/* Per-Slide List */}
         <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-4 py-2.5">
           {SCENE_META.map((scene) => {
             const track = tracks[scene.id];
@@ -228,7 +225,9 @@ export function SlideMusicModal({
                       <button
                         type="button"
                         onClick={() => handleTogglePreview(track)}
-                        aria-label={isPreviewing ? `Pause ${scene.label} track` : `Play ${scene.label} track`}
+                        aria-label={
+                          isPreviewing ? `Pause ${scene.label} track` : `Play ${scene.label} track`
+                        }
                         className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-[#7A1828] text-[#FFFBF2] transition-opacity hover:opacity-90"
                       >
                         {isPreviewing ? (
@@ -253,7 +252,7 @@ export function SlideMusicModal({
                 </div>
 
                 {track ? (
-                  <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-[#C49A45]/30 bg-[#FAF2E4] px-2.5 py-1.5 text-[0.72rem]">
+                  <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-[#C49A45]/30 bg-[#FAF2E4] px-2.5 py-1.5 text-[0.72rem]">
                     <span className="truncate font-medium text-[#3D1D22]" title={track.name}>
                       {track.name}
                     </span>
@@ -318,7 +317,7 @@ export function SlideMusicModal({
                       <button
                         type="button"
                         onClick={() => handleUrlSubmit(scene.id)}
-                        className="cursor-pointer rounded-lg bg-[#7A1828] px-3 py-1.5 text-[0.72rem] font-bold text-[#FFFBF2] hover:opacity-92"
+                        className="cursor-pointer rounded-lg bg-[#7A1828] px-3 py-1.5 text-[0.72rem] font-bold text-[#FFFBF2] hover:opacity-90"
                       >
                         Save
                       </button>
@@ -333,13 +332,12 @@ export function SlideMusicModal({
           })}
         </div>
 
-        {/* Footer note */}
         <div className="flex items-center justify-between gap-2 border-t border-[#C49A45]/25 bg-[#F6ECDC] px-5 py-2.5 text-[0.69rem] text-[#6C4A43]">
           <span>Tracks automatically switch &amp; fade on each slide.</span>
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-lg bg-[#7A1828] px-3.5 py-1 text-[0.72rem] font-bold text-[#FFFBF2] hover:opacity-92"
+            className="cursor-pointer rounded-lg bg-[#7A1828] px-3.5 py-1 text-[0.72rem] font-bold text-[#FFFBF2] hover:opacity-90"
           >
             Done
           </button>

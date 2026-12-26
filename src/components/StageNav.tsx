@@ -34,12 +34,12 @@ export function StageNav({
         type="button"
         onClick={onPrev}
         aria-label="Previous Scene"
-        className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/92 text-[#7A1828] shadow-[0_4px_14px_rgba(74,24,28,0.16)] transition-transform hover:bg-[#7A1828] hover:text-[#FFFBF2] active:scale-92"
+        className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/95 text-[#7A1828] shadow-[0_4px_14px_rgba(74,24,28,0.16)] transition-transform hover:bg-[#7A1828] hover:text-[#FFFBF2] active:scale-95"
       >
-        <ChevronLeft className="h-4.5 w-4.5" />
+        <ChevronLeft className="h-[18px] w-[18px]" />
       </button>
 
-      <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-[#C49A45]/65 bg-[#FFFBF2]/92 px-3 py-2 shadow-[0_4px_16px_rgba(74,24,28,0.16)]">
+      <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-[#C49A45]/65 bg-[#FFFBF2]/95 px-3 py-2 shadow-[0_4px_16px_rgba(74,24,28,0.16)]">
         <div className="flex items-center gap-1.5">
           {SCENE_META.map((scene) => {
             const isActive = scene.id === currentScene;
@@ -73,7 +73,7 @@ export function StageNav({
           type="button"
           onClick={onToggleAuto}
           aria-label={isAutoPlay ? 'Pause Auto-Play' : 'Resume Auto-Play'}
-          className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-[#7A1828] transition-colors hover:bg-[#7A1828]/12"
+          className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-[#7A1828] transition-colors hover:bg-[#7A1828]/10"
         >
           {isAutoPlay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         </button>
@@ -83,9 +83,9 @@ export function StageNav({
         type="button"
         onClick={onNext}
         aria-label="Next Scene"
-        className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/92 text-[#7A1828] shadow-[0_4px_14px_rgba(74,24,28,0.16)] transition-transform hover:bg-[#7A1828] hover:text-[#FFFBF2] active:scale-92"
+        className="pointer-events-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/95 text-[#7A1828] shadow-[0_4px_14px_rgba(74,24,28,0.16)] transition-transform hover:bg-[#7A1828] hover:text-[#FFFBF2] active:scale-95"
       >
-        <ChevronRight className="h-4.5 w-4.5" />
+        <ChevronRight className="h-[18px] w-[18px]" />
       </button>
     </nav>
   );

@@ -17,7 +17,7 @@ export const ATTENDANCE_OPTIONS = [
   { value: 'હાર્દિક શુભેચ્છાઓ (Sending Blessings)', label: 'હાર્દિક શુભેચ્છાઓ (Sending Blessings)' },
 ] as const;
 
-export const STORAGE_KEY = 'utsav_celestial_diya_state_v1';
+export const STORAGE_KEY = 'utsav_royal_kankotri_state_v1';
 
 export const DEFAULT_CONFIG: KankotriConfig = {
   shloka: 'વક્રતુણ્ડ મહાકાય સૂર્યકોટિ સમપ્રભ | નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ||',
@@ -80,13 +80,13 @@ export function createDefaultState(): InvitationState {
       events: DEFAULT_CONFIG.events.map((ev) => ({ ...ev })),
     },
     assets: {
-      cover: '/src/assets/images/wedding_cover_mandap_1798270690204.jpg',
-      vivah: '/src/assets/images/wedding_vivah_courtyard_1798270690044.jpg',
-      ganesh: '/src/assets/images/scene_ganesh_sthapan_1798271916242.jpg',
-      haldi: '/src/assets/images/scene_haldi_rasam_1798269706752.jpg',
-      garba: '/src/assets/images/scene_raas_garba_1798269707297.jpg',
-      jamnvar: '/src/assets/images/scene_jamnvar_feast_1798271916676.jpg',
-      lagan: '/src/assets/images/scene_shubh_lagan_1798269707958.jpg',
+      cover: '',
+      vivah: '',
+      ganesh: '',
+      haldi: '',
+      garba: '',
+      jamnvar: '',
+      lagan: '',
       audio: '',
     },
   };

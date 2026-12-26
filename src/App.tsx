@@ -1,12 +1,19 @@
 import { Music, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react';
+import coverArt from './assets/images/wedding_cover_mandap_1798270690204.jpg';
+import vivahArt from './assets/images/wedding_vivah_courtyard_1798270690044.jpg';
+import ganeshArt from './assets/images/scene_ganesh_sthapan_1798271916242.jpg';
+import haldiArt from './assets/images/scene_haldi_rasam_1798269706752.jpg';
+import garbaArt from './assets/images/scene_raas_garba_1798269707297.jpg';
+import jamnvarArt from './assets/images/scene_jamnvar_feast_1798271916676.jpg';
+import laganArt from './assets/images/scene_shubh_lagan_1798269707958.jpg';
 import { OpeningCover } from './components/OpeningCover';
 import { ParticleCanvas } from './components/ParticleCanvas';
 import { RsvpModal } from './components/RsvpModal';
 import { Scenes } from './components/Scenes';
 import { SlideMusicModal } from './components/SlideMusicModal';
 import { StageNav } from './components/StageNav';
-import type { SlideTrack } from './types/invitation';
+import type { InvitationState, SlideTrack } from './types/invitation';
 import { createDefaultState, SCENE_DURATIONS_MS, SCENE_META } from './utils/defaults';
 import { buildIcsContent, computeCountdown, wrapSceneIndex } from './utils/invitation';
 import {
@@ -25,8 +32,25 @@ const AMBIENT_PETALS = [
   { top: '84%', left: '80%', color: '#FFFBF2', dur: '5.4s', delay: '0.9s' },
 ];
 
+function createBundledState(): InvitationState {
+  const base = createDefaultState();
+  return {
+    ...base,
+    assets: {
+      cover: coverArt,
+      vivah: vivahArt,
+      ganesh: ganeshArt,
+      haldi: haldiArt,
+      garba: garbaArt,
+      jamnvar: jamnvarArt,
+      lagan: laganArt,
+      audio: '',
+    },
+  };
+}
+
 export default function App() {
-  const [state] = useState(() => createDefaultState());
+  const [state] = useState<InvitationState>(() => createBundledState());
   const [isOpened, setIsOpened] = useState(() => {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('autostart') === '1';
@@ -46,7 +70,6 @@ export default function App() {
   const [countdown, setCountdown] = useState(() => computeCountdown(state.config.weddingDateISO));
   const [toast, setToast] = useState<string | null>(null);
 
-  // Per-slide audio state
   const [slideTracks, setSlideTracks] = useState<Record<number, SlideTrack>>({});
   const [musicVolume, setMusicVolume] = useState(0.75);
   const [isMusicMuted, setIsMusicMuted] = useState(false);
@@ -69,7 +92,6 @@ export default function App() {
     toastTimerRef.current = window.setTimeout(() => setToast(null), ms);
   }, []);
 
-  // Load persisted per-slide audio tracks from IndexedDB
   useEffect(() => {
     let active = true;
     loadAllSlideTracks().then((loaded) => {
@@ -93,7 +115,6 @@ export default function App() {
     tracksRef.current = slideTracks;
   }, [slideTracks]);
 
-  // Smooth fade helper for per-slide background audio
   const clearFade = () => {
     if (fadeTimerRef.current !== null) {
       window.clearInterval(fadeTimerRef.current);
@@ -173,19 +194,16 @@ export default function App() {
     [isOpened, isMusicMuted, musicVolume, isPreviewingTrack],
   );
 
-  // Switch audio whenever the active slide, tracks, or mute state changes
   useEffect(() => {
     playSlideTrack(slideTracks[currentScene]);
   }, [currentScene, slideTracks, playSlideTrack]);
 
-  // Keep live volume synced when dragging slider
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || audio.paused || fadeTimerRef.current !== null) return;
     audio.volume = isMusicMuted ? 0 : musicVolume;
   }, [musicVolume, isMusicMuted]);
 
-  // Cleanup audio on unmount
   useEffect(() => {
     return () => {
       clearFade();
@@ -196,7 +214,6 @@ export default function App() {
     };
   }, []);
 
-  // Countdown tick
   useEffect(() => {
     setCountdown(computeCountdown(state.config.weddingDateISO));
     const id = window.setInterval(() => {
@@ -205,7 +222,6 @@ export default function App() {
     return () => window.clearInterval(id);
   }, [state.config.weddingDateISO]);
 
-  // Auto-advance scenes (pause when RSVP or Music dialog is open)
   useEffect(() => {
     if (!isOpened || !isAutoPlay || rsvpOpen || musicModalOpen) return;
     const duration = SCENE_DURATIONS_MS[currentScene] ?? 8000;
@@ -283,7 +299,6 @@ export default function App() {
     [notify],
   );
 
-  // Keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -305,7 +320,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpened, rsvpOpen, musicModalOpen]);
 
-  // Touch swipe inside stage
   const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement | null;
     if (!isOpened || target?.closest('button, a, input, select, textarea')) {
@@ -347,10 +361,8 @@ export default function App() {
       data-state={isOpened ? `scene-${currentScene + 1}` : 'cover'}
       className="relative flex h-full w-full items-center justify-center overflow-hidden"
     >
-      {/* Hidden audio element for per-slide cross-fading playback */}
       <audio ref={audioRef} preload="auto" />
 
-      {/* Soft drifting floral accent petals on outer desktop backdrop */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 hidden sm:block">
         {AMBIENT_PETALS.map((petal, idx) => (
           <span
@@ -369,18 +381,16 @@ export default function App() {
         ))}
       </div>
 
-      {/* Centered 9:16 Royal Wedding Stage */}
       <div
         data-testid="invitation-stage"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="stage-frame h-screen w-[min(100vw,calc(100vh*9/16))] max-w-[420px] sm:h-[min(94vh,810px)] sm:w-[calc(min(94vh,810px)*9/16)] sm:rounded-[26px]"
       >
-        {/* Sample Logo Crest (Wedding Lotus Emblem — visible on cover & scenes) */}
         <div
           data-testid="sample-logo"
           aria-label="UTSAV Sample Logo"
-          className="pointer-events-none absolute top-3 left-3 z-[55] flex items-center gap-2 rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/94 px-2.5 py-1 shadow-[0_6px_16px_rgba(74,24,28,0.16)]"
+          className="pointer-events-none absolute top-3 left-3 z-[55] flex items-center gap-2 rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/95 px-2.5 py-1 shadow-[0_6px_16px_rgba(74,24,28,0.16)]"
         >
           <svg
             width="20"
@@ -405,7 +415,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Top-Right Compact Controls: Slide Music + Mute + Replay */}
         {isOpened ? (
           <div className="absolute top-3 right-3 z-[55] flex items-center gap-1.5">
             {hasAnyTrack ? (
@@ -414,7 +423,7 @@ export default function App() {
                 onClick={() => setIsMusicMuted((prev) => !prev)}
                 aria-label={isMusicMuted ? 'Unmute slide music' : 'Mute slide music'}
                 title={isMusicMuted ? 'Unmute' : 'Mute'}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/94 text-[#7A1828] shadow-[0_4px_12px_rgba(74,24,28,0.14)] transition-colors hover:bg-[#7A1828] hover:text-[#FFFBF2]"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/95 text-[#7A1828] shadow-[0_4px_12px_rgba(74,24,28,0.14)] transition-colors hover:bg-[#7A1828] hover:text-[#FFFBF2]"
               >
                 {isMusicMuted ? (
                   <VolumeX className="h-3.5 w-3.5" />
@@ -432,7 +441,7 @@ export default function App() {
               className={`relative flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-[0.68rem] font-bold shadow-[0_4px_12px_rgba(74,24,28,0.14)] transition-colors ${
                 currentHasTrack && isAudioPlaying && !isMusicMuted
                   ? 'border-[#7A1828] bg-[#7A1828] text-[#FFFBF2]'
-                  : 'border-[#C49A45]/75 bg-[#FFFBF2]/94 text-[#7A1828] hover:bg-[#7A1828] hover:text-[#FFFBF2]'
+                  : 'border-[#C49A45]/75 bg-[#FFFBF2]/95 text-[#7A1828] hover:bg-[#7A1828] hover:text-[#FFFBF2]'
               }`}
             >
               {currentHasTrack && isAudioPlaying && !isMusicMuted ? (
@@ -452,17 +461,15 @@ export default function App() {
               onClick={handleReplayCover}
               aria-label="Replay Opening Seal"
               title="Replay Opening"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/94 text-[#7A1828] shadow-[0_4px_12px_rgba(74,24,28,0.14)] transition-colors hover:bg-[#7A1828] hover:text-[#FFFBF2]"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/75 bg-[#FFFBF2]/95 text-[#7A1828] shadow-[0_4px_12px_rgba(74,24,28,0.14)] transition-colors hover:bg-[#7A1828] hover:text-[#FFFBF2]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
           </div>
         ) : null}
 
-        {/* Romantic Falling Rose & Jasmine Petals Canvas */}
         <ParticleCanvas paused={rsvpOpen || musicModalOpen} />
 
-        {/* Diagonal SAMPLE DEMO watermark (always visible) */}
         <div
           data-testid="sample-watermark"
           aria-hidden="true"
@@ -473,12 +480,10 @@ export default function App() {
           </span>
         </div>
 
-        {/* Royal Silk Double-Door Kankotri Opening Cover */}
         {!coverRemoved ? (
           <OpeningCover opening={isOpeningAnim} onOpen={handleOpenInvitation} />
         ) : null}
 
-        {/* 5 Distinct Editorial Wedding Slides */}
         <Scenes
           state={state}
           activeScene={currentScene}
@@ -489,7 +494,6 @@ export default function App() {
           onOpenRsvp={() => setRsvpOpen(true)}
         />
 
-        {/* Bottom Stage Navigation with Maroon Progress Fill */}
         <StageNav
           visible={isOpened}
           currentScene={currentScene}
@@ -501,7 +505,6 @@ export default function App() {
         />
       </div>
 
-      {/* Per-Slide Music Manager Modal */}
       <SlideMusicModal
         open={musicModalOpen}
         currentScene={currentScene}
@@ -521,7 +524,6 @@ export default function App() {
         onClose={() => setMusicModalOpen(false)}
       />
 
-      {/* WhatsApp RSVP Modal */}
       <RsvpModal
         open={rsvpOpen}
         config={state.config}
@@ -529,7 +531,6 @@ export default function App() {
         onSent={() => notify('Opening WhatsApp RSVP...')}
       />
 
-      {/* Toast Notification */}
       {toast ? (
         <div
           role="status"

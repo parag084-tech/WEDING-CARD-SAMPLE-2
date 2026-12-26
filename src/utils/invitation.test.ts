@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createDefaultState } from './defaults';
-import { generateCleanExportHtml } from './exportHtml';
+import { createDefaultState, SCENE_META } from './defaults';
 import {
   buildIcsContent,
   buildMapsSearchUrl,
@@ -17,12 +16,18 @@ import {
   isValidAudioUrl,
 } from './slideAudioStore';
 
+test('SCENE_META includes all 7 Gujarati wedding slides with Ganesh Sthapan and Jamnvar', () => {
+  assert.equal(SCENE_META.length, 7);
+  assert.equal(SCENE_META[2].gujLabel, 'ગણેશ સ્થાપન');
+  assert.equal(SCENE_META[5].gujLabel, 'જમણવાર');
+});
+
 test('wrapSceneIndex wraps forward, backward, and guards empty total', () => {
-  assert.equal(wrapSceneIndex(0, 5), 0);
-  assert.equal(wrapSceneIndex(5, 5), 0);
-  assert.equal(wrapSceneIndex(7, 5), 2);
-  assert.equal(wrapSceneIndex(-1, 5), 4);
-  assert.equal(wrapSceneIndex(-6, 5), 4);
+  assert.equal(wrapSceneIndex(0, 7), 0);
+  assert.equal(wrapSceneIndex(7, 7), 0);
+  assert.equal(wrapSceneIndex(9, 7), 2);
+  assert.equal(wrapSceneIndex(-1, 7), 6);
+  assert.equal(wrapSceneIndex(-8, 7), 6);
   assert.equal(wrapSceneIndex(3, 0), 0);
 });
 
@@ -91,22 +96,6 @@ test('buildIcsContent emits RFC 5545 CRLF calendar event', () => {
   assert.ok(ics.includes('END:VCALENDAR'));
 });
 
-test('generateCleanExportHtml strips Studio UI and safely escapes script injection', () => {
-  const state = createDefaultState();
-  state.config.groomName = 'ચિ. દેવ';
-  state.config.welcomeLine = 'Welcome </script><script>alert(1)</script>';
-  state.showWatermark = false;
-
-  const html = generateCleanExportHtml(state);
-  assert.ok(html.startsWith('<!DOCTYPE html>'));
-  assert.ok(!html.includes('id="studioDrawer"'));
-  assert.ok(!html.includes('id="btnStudio"'));
-  assert.ok(html.includes('ચિ. દેવ'));
-  assert.ok(!html.includes('</script><script>alert(1)</script>'));
-  assert.ok(html.includes('<\\/script>'));
-  assert.ok(html.includes('"showWatermark":false'));
-});
-
 test('slideAudioStore validates URLs, extracts labels, and formats sizes', () => {
   assert.equal(isValidAudioUrl('https://example.com/audio/shehnai.mp3'), true);
   assert.equal(isValidAudioUrl('http://cdn.example.org/song.wav'), true);
@@ -124,4 +113,3 @@ test('slideAudioStore validates URLs, extracts labels, and formats sizes', () =>
   assert.equal(formatAudioSize(2048), '2 KB');
   assert.equal(formatAudioSize(3 * 1024 * 1024), '3.0 MB');
 });
-

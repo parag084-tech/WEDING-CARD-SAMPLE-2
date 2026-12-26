@@ -1,10 +1,8 @@
 import type {
   CountdownValues,
-  InvitationState,
   KankotriConfig,
   RsvpFormData,
 } from '../types/invitation';
-import { createDefaultState, STORAGE_KEY } from './defaults';
 
 export function wrapSceneIndex(index: number, total: number): number {
   if (total <= 0) return 0;
@@ -88,7 +86,7 @@ export function buildIcsContent(config: KankotriConfig): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//UTSAV//Celestial Diya Invitation//EN',
+    'PRODID:-//UTSAV//Royal Gujarati Wedding Kankotri//EN',
     'BEGIN:VEVENT',
     `DTSTART:${formatIcsUtc(start)}`,
     `DTEND:${formatIcsUtc(end)}`,
@@ -98,71 +96,4 @@ export function buildIcsContent(config: KankotriConfig): string {
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
-}
-
-export function loadPersistedState(): InvitationState {
-  const fallback = createDefaultState();
-  if (typeof window === 'undefined') return fallback;
-
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw) as Partial<InvitationState>;
-
-    const mergedEvents = Array.isArray(parsed.config?.events) && parsed.config.events.length === 4
-      ? parsed.config.events.map((ev, idx) => ({
-          title: typeof ev?.title === 'string' ? ev.title : fallback.config.events[idx].title,
-          time: typeof ev?.time === 'string' ? ev.time : fallback.config.events[idx].time,
-          venue: typeof ev?.venue === 'string' ? ev.venue : fallback.config.events[idx].venue,
-        }))
-      : fallback.config.events;
-
-    return {
-      showWatermark:
-        typeof parsed.showWatermark === 'boolean' ? parsed.showWatermark : fallback.showWatermark,
-      blendGarba: typeof parsed.blendGarba === 'boolean' ? parsed.blendGarba : fallback.blendGarba,
-      blendLagan: typeof parsed.blendLagan === 'boolean' ? parsed.blendLagan : fallback.blendLagan,
-      config: {
-        ...fallback.config,
-        ...(parsed.config || {}),
-        events: mergedEvents,
-      },
-      assets: {
-        ...fallback.assets,
-        ...(parsed.assets || {}),
-      },
-    };
-  } catch {
-    return fallback;
-  }
-}
-
-export function persistState(state: InvitationState): { ok: boolean; assetsOmitted?: boolean } {
-  if (typeof window === 'undefined') return { ok: false };
-
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    return { ok: true };
-  } catch {
-    // Fallback when uploaded base64 media exceeds localStorage quota
-    try {
-      const textOnly: InvitationState = {
-        ...state,
-        assets: {
-          cover: '',
-          vivah: '',
-          ganesh: '',
-          haldi: '',
-          garba: '',
-          jamnvar: '',
-          lagan: '',
-          audio: '',
-        },
-      };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(textOnly));
-      return { ok: true, assetsOmitted: true };
-    } catch {
-      return { ok: false };
-    }
-  }
 }

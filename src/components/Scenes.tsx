@@ -49,9 +49,7 @@ export function Scenes({
 
   return (
     <div className="relative h-full w-full">
-      {/* =================================================================
-          SCENE 1: ROYAL COVER — Sunlit Ivory Silk & Floral Mandap Poster
-          ================================================================= */}
+      {/* SCENE 1: ROYAL COVER — Sunlit Ivory Silk & Floral Mandap Poster */}
       <section
         aria-label="Scene 1: Royal Cover"
         aria-hidden={activeScene !== 0}
@@ -143,9 +141,7 @@ export function Scenes({
         </div>
       </section>
 
-      {/* =================================================================
-          SCENE 2: SHUBH VIVAH — Courtyard Arch + Side-by-Side Families
-          ================================================================= */}
+      {/* SCENE 2: SHUBH VIVAH — Courtyard Arch + Side-by-Side Families */}
       <section
         aria-label="Scene 2: Shubh Vivah"
         aria-hidden={activeScene !== 1}
@@ -162,7 +158,7 @@ export function Scenes({
         ) : null}
 
         <div className="relative z-10 flex h-full w-full flex-col items-center justify-end px-5 pt-16 pb-[74px]">
-          <div className="scene-reveal reveal-d1 relative flex w-full flex-col gap-2.5 overflow-hidden rounded-[22px] border-[1.5px] border-[#C49A45]/85 bg-[#FFFBF2]/93 px-4 py-4 text-center text-[#2C1618] shadow-[0_14px_34px_rgba(88,42,32,0.18)] backdrop-blur-[2px]">
+          <div className="scene-reveal reveal-d1 relative flex w-full flex-col gap-2.5 overflow-hidden rounded-[22px] border-[1.5px] border-[#C49A45]/85 bg-[#FFFBF2]/[0.93] px-4 py-4 text-center text-[#2C1618] shadow-[0_14px_34px_rgba(88,42,32,0.18)] backdrop-blur-[2px]">
             <div className="flex flex-col items-center">
               <span className="font-editorial text-[0.72rem] font-bold tracking-[0.24em] text-[#9A6E24] uppercase">
                 With Blessings
@@ -176,7 +172,7 @@ export function Scenes({
               {config.kuldeviLine}
             </p>
 
-            <div className="scene-reveal reveal-d3 grid grid-cols-[1fr_1px_1fr] items-stretch gap-2.5 rounded-xl border border-[#C49A45]/38 bg-[#FAF2E4]/90 px-2.5 py-3 text-center">
+            <div className="scene-reveal reveal-d3 grid grid-cols-[1fr_1px_1fr] items-stretch gap-2.5 rounded-xl border border-[#C49A45]/40 bg-[#FAF2E4]/90 px-2.5 py-3 text-center">
               <div className="flex flex-col justify-center gap-0.5">
                 <span className="text-[0.66rem] font-bold tracking-[0.14em] text-[#9A6E24] uppercase">
                   Groom Side
@@ -213,10 +209,7 @@ export function Scenes({
         </div>
       </section>
 
-      {/* =================================================================
-          SCENE 3: GANESH STHAPAN — Sacred Ivory & Vermilion Pooja Slide
-          NEW dedicated function slide with watercolor Lord Ganesha
-          ================================================================= */}
+      {/* SCENE 3: GANESH STHAPAN — Sacred Ivory & Vermilion Arched Pooja Slide */}
       <section
         aria-label="Scene 3: Ganesh Sthapan"
         aria-hidden={activeScene !== 2}
@@ -225,14 +218,13 @@ export function Scenes({
           background: 'linear-gradient(172deg, #FFFBF2 0%, #FBECE2 56%, #F3D5C1 100%)',
         }}
       >
-        {/* Fine double-border sacred stationery frame */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-3 rounded-[20px] border border-[#C49A45]/45"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-4 rounded-[16px] border border-dashed border-[#A63A2E]/24"
+          className="pointer-events-none absolute inset-4 rounded-[16px] border border-dashed border-[#A63A2E]/25"
         />
 
         <div className="relative z-10 flex h-full w-full flex-col justify-between px-5 pt-14 pb-[74px] text-center text-[#3D1B1A]">
@@ -250,11 +242,10 @@ export function Scenes({
             </div>
           </div>
 
-          {/* Framed Arched Ivory Pooja Medallion */}
           <div className="relative flex flex-1 items-center justify-center py-2">
             <div
               aria-hidden="true"
-              className="animate-spin-slow pointer-events-none absolute h-[306px] w-[306px] rounded-full border border-dashed border-[#C49A45]/48"
+              className="animate-spin-slow pointer-events-none absolute h-[306px] w-[306px] rounded-full border border-dashed border-[#C49A45]/50"
             />
             <div
               className="scene-reveal reveal-d2 relative w-[86%] max-w-[288px] p-[5px] shadow-[0_18px_38px_rgba(122,24,40,0.18)]"
@@ -287,7 +278,6 @@ export function Scenes({
             </div>
           </div>
 
-          {/* Bottom Pooja Muhurat Strip */}
           <div className="scene-reveal reveal-d3 flex items-center justify-between gap-3 rounded-2xl border border-[#C49A45]/75 bg-[#FFFBF2]/95 px-4 py-3 text-left shadow-[0_10px_24px_rgba(122,24,40,0.1)]">
             <div className="min-w-0">
               <div className="text-[0.8rem] font-bold text-[#7A1828]">{config.ganeshDateTime}</div>
@@ -300,7 +290,7 @@ export function Scenes({
               href={buildMapsSearchUrl(config.ganeshVenue)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl bg-[#7A1828] px-3.5 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-92 whitespace-nowrap"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl bg-[#7A1828] px-3.5 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-90 whitespace-nowrap"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               Map
@@ -309,9 +299,7 @@ export function Scenes({
         </div>
       </section>
 
-      {/* =================================================================
-          SCENE 4: HALDI RASAM — Sunlit Asymmetric Editorial Layout
-          ================================================================= */}
+      {/* SCENE 4: HALDI RASAM — Sunlit Asymmetric Editorial Layout */}
       <section
         aria-label="Scene 4: Haldi Rasam"
         aria-hidden={activeScene !== 3}
@@ -384,7 +372,7 @@ export function Scenes({
               href={buildMapsSearchUrl(config.haldiVenue)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl bg-[#7A1828] px-3.5 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-92 whitespace-nowrap"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl bg-[#7A1828] px-3.5 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-90 whitespace-nowrap"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               Map
@@ -393,9 +381,7 @@ export function Scenes({
         </div>
       </section>
 
-      {/* =================================================================
-          SCENE 5: RAAS GARBA — Bridal Crimson & Antique Gold Festive Arch
-          ================================================================= */}
+      {/* SCENE 5: RAAS GARBA — Bridal Crimson & Antique Gold Festive Arch */}
       <section
         aria-label="Scene 5: Raas Garba"
         aria-hidden={activeScene !== 4}
@@ -406,7 +392,7 @@ export function Scenes({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#EBD295]/28"
+          className="pointer-events-none absolute inset-3 rounded-[18px] border border-[#EBD295]/30"
         />
 
         <div className="relative z-10 flex h-full w-full flex-col justify-between px-5 pt-14 pb-[74px] text-[#FFFBF2]">
@@ -466,7 +452,7 @@ export function Scenes({
               href={buildMapsSearchUrl(config.garbaVenue)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl bg-[#7A1828] px-3.5 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-92 whitespace-nowrap"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl bg-[#7A1828] px-3.5 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-90 whitespace-nowrap"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               Map
@@ -475,10 +461,7 @@ export function Scenes({
         </div>
       </section>
 
-      {/* =================================================================
-          SCENE 6: JAMNVAR — Sage Emerald & Ivory Royal Wedding Feast
-          NEW dedicated function slide with watercolor Gujarati Thali
-          ================================================================= */}
+      {/* SCENE 6: JAMNVAR — Sage Emerald & Ivory Royal Wedding Feast */}
       <section
         aria-label="Scene 6: Jamnvar Feast"
         aria-hidden={activeScene !== 5}
@@ -489,11 +472,10 @@ export function Scenes({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-[20px] border border-[#2B5B40]/26"
+          className="pointer-events-none absolute inset-3 rounded-[20px] border border-[#2B5B40]/25"
         />
 
         <div className="relative z-10 flex h-full w-full flex-col justify-between px-5 pt-14 pb-[74px] text-[#1F3A2B]">
-          {/* Asymmetric Banquet Header */}
           <div className="scene-reveal reveal-d1 flex items-end justify-between border-b border-[#2B5B40]/30 pb-2.5">
             <div className="text-left">
               <div className="font-editorial text-[0.74rem] font-bold tracking-[0.2em] text-[#2B5B40] uppercase">
@@ -513,7 +495,6 @@ export function Scenes({
             </div>
           </div>
 
-          {/* Center Royal Platter Medallion */}
           <div className="flex flex-1 items-center justify-center py-2">
             <div className="scene-reveal reveal-d2 relative flex items-center justify-center">
               <div
@@ -541,7 +522,6 @@ export function Scenes({
             </div>
           </div>
 
-          {/* Emerald-Trimmed Dining Invitation Strip */}
           <div className="scene-reveal reveal-d3 flex items-center justify-between gap-3 rounded-2xl border border-[#C49A45]/75 bg-[#FFFBF2]/95 px-4 py-3 text-left shadow-[0_10px_24px_rgba(30,68,47,0.12)]">
             <div className="min-w-0">
               <div className="text-[0.8rem] font-bold text-[#7A1828]">{config.jamnvarDateTime}</div>
@@ -554,7 +534,7 @@ export function Scenes({
               href={buildMapsSearchUrl(config.jamnvarVenue)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl bg-[#2B5B40] px-3.5 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-92 whitespace-nowrap"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl bg-[#2B5B40] px-3.5 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-90 whitespace-nowrap"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               Map
@@ -563,9 +543,7 @@ export function Scenes({
         </div>
       </section>
 
-      {/* =================================================================
-          SCENE 7: SHUBH LAGAN — Ivory Stationery Itinerary & RSVP
-          ================================================================= */}
+      {/* SCENE 7: SHUBH LAGAN — Ivory Stationery Itinerary & RSVP */}
       <section
         aria-label="Scene 7: Shubh Lagan"
         aria-hidden={activeScene !== 6}
@@ -658,7 +636,7 @@ export function Scenes({
                   href={buildMapsSearchUrl(activeEvent.venue)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#7A1828] px-2.5 py-1 text-[0.68rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-92 whitespace-nowrap"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#7A1828] px-2.5 py-1 text-[0.68rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-90 whitespace-nowrap"
                 >
                   <MapPin className="h-3 w-3 shrink-0" />
                   Map
@@ -672,7 +650,7 @@ export function Scenes({
           </div>
 
           <div
-            className="scene-reveal reveal-d3 grid w-full grid-cols-4 divide-x divide-[#C49A45]/35 rounded-2xl border border-[#C49A45]/45 bg-[#FFFBF2]/92 py-2.5"
+            className="scene-reveal reveal-d3 grid w-full grid-cols-4 divide-x divide-[#C49A45]/35 rounded-2xl border border-[#C49A45]/45 bg-[#FFFBF2]/[0.92] py-2.5"
             aria-label="Wedding Countdown"
           >
             {[
@@ -709,7 +687,7 @@ export function Scenes({
             <button
               type="button"
               onClick={onOpenRsvp}
-              className="inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#7A1828] bg-[#7A1828] px-3 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-92 whitespace-nowrap"
+              className="inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#7A1828] bg-[#7A1828] px-3 py-1.5 text-[0.74rem] font-bold text-[#FFFBF2] transition-opacity hover:opacity-90 whitespace-nowrap"
             >
               <Mail className="h-3.5 w-3.5 shrink-0" />
               WhatsApp RSVP

@@ -67,8 +67,6 @@ export interface RsvpFormData {
   guests: string;
 }
 
-export type StudioTab = 'media' | 'details' | 'events' | 'export';
-
 export type AssetKey = keyof InvitationAssets;
 
 export type SlideAudioSource = 'file' | 'url';
@@ -80,4 +78,3 @@ export interface SlideTrack {
   url: string;
   sizeBytes?: number;
 }
-

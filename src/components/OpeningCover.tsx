@@ -20,19 +20,17 @@ export function OpeningCover({ opening, onOpen }: OpeningCoverProps) {
             'linear-gradient(155deg, #8F1E31 0%, #6D1423 58%, #4F0D18 100%)',
         }}
       >
-        <div className="pointer-events-none absolute inset-3 right-1.5 rounded-l-[18px] border border-r-0 border-[#EBD295]/38" />
+        <div className="pointer-events-none absolute inset-3 right-1.5 rounded-l-[18px] border border-r-0 border-[#EBD295]/40" />
         <div className="pointer-events-none absolute inset-5 right-1.5 rounded-l-[14px] border border-r-0 border-dashed border-[#C49A45]/30" />
-        {/* Delicate lotus corner motif top-left */}
         <svg
-          className="pointer-events-none absolute top-7 left-6 h-11 w-11 opacity-42"
+          className="pointer-events-none absolute top-7 left-6 h-11 w-11 opacity-40"
           viewBox="0 0 60 60"
         >
           <path d="M6,34 Q6,10 34,6 Q18,18 6,34 Z" fill="#EBD295" />
           <path d="M10,44 Q14,16 44,10" fill="none" stroke="#C49A45" strokeWidth="1.2" />
         </svg>
-        {/* Bottom-left corner motif */}
         <svg
-          className="pointer-events-none absolute bottom-7 left-6 h-11 w-11 -scale-y-100 opacity-42"
+          className="pointer-events-none absolute bottom-7 left-6 h-11 w-11 -scale-y-100 opacity-40"
           viewBox="0 0 60 60"
         >
           <path d="M6,34 Q6,10 34,6 Q18,18 6,34 Z" fill="#EBD295" />
@@ -49,17 +47,17 @@ export function OpeningCover({ opening, onOpen }: OpeningCoverProps) {
             'linear-gradient(205deg, #8F1E31 0%, #6D1423 58%, #4F0D18 100%)',
         }}
       >
-        <div className="pointer-events-none absolute inset-3 left-1.5 rounded-r-[18px] border border-l-0 border-[#EBD295]/38" />
+        <div className="pointer-events-none absolute inset-3 left-1.5 rounded-r-[18px] border border-l-0 border-[#EBD295]/40" />
         <div className="pointer-events-none absolute inset-5 left-1.5 rounded-r-[14px] border border-l-0 border-dashed border-[#C49A45]/30" />
         <svg
-          className="pointer-events-none absolute top-7 right-6 h-11 w-11 -scale-x-100 opacity-42"
+          className="pointer-events-none absolute top-7 right-6 h-11 w-11 -scale-x-100 opacity-40"
           viewBox="0 0 60 60"
         >
           <path d="M6,34 Q6,10 34,6 Q18,18 6,34 Z" fill="#EBD295" />
           <path d="M10,44 Q14,16 44,10" fill="none" stroke="#C49A45" strokeWidth="1.2" />
         </svg>
         <svg
-          className="pointer-events-none absolute right-6 bottom-7 h-11 w-11 -scale-x-100 -scale-y-100 opacity-42"
+          className="pointer-events-none absolute right-6 bottom-7 h-11 w-11 -scale-x-100 -scale-y-100 opacity-40"
           viewBox="0 0 60 60"
         >
           <path d="M6,34 Q6,10 34,6 Q18,18 6,34 Z" fill="#EBD295" />
@@ -87,12 +85,11 @@ export function OpeningCover({ opening, onOpen }: OpeningCoverProps) {
         type="button"
         onClick={onOpen}
         aria-label="Open Royal Wedding Kankotri"
-        className={`relative z-20 flex cursor-pointer flex-col items-center gap-5 border-none bg-transparent p-4 transition-all duration-350 ${
+        className={`relative z-20 flex cursor-pointer flex-col items-center gap-5 border-none bg-transparent p-4 transition-all duration-300 ${
           opening ? 'scale-90 opacity-0' : 'hover:scale-[1.04]'
         }`}
       >
         <div className="relative flex h-[152px] w-[152px] items-center justify-center rounded-full">
-          {/* Gentle gold ripple pulses */}
           <div
             aria-hidden="true"
             className="animate-seal-pulse absolute inset-0 rounded-full border-[1.5px] border-[#EBD295]/55"
@@ -101,13 +98,11 @@ export function OpeningCover({ opening, onOpen }: OpeningCoverProps) {
             aria-hidden="true"
             className="animate-seal-pulse-delayed absolute inset-0 rounded-full border border-[#C49A45]/45"
           />
-          {/* Rotating dashed gold ring */}
           <div
             aria-hidden="true"
-            className="animate-spin-medium absolute -inset-2.5 rounded-full border border-dashed border-[#EBD295]/48"
+            className="animate-spin-medium absolute -inset-2.5 rounded-full border border-dashed border-[#EBD295]/50"
           />
 
-          {/* Embossed Ivory & Gold Wedding Wax Seal */}
           <div
             className="flex h-[132px] w-[132px] flex-col items-center justify-center rounded-full border-[3px] border-[#8C6623] shadow-[0_14px_34px_rgba(24,4,8,0.55),inset_0_2px_10px_rgba(255,251,242,0.75)]"
             style={{
@@ -115,20 +110,10 @@ export function OpeningCover({ opening, onOpen }: OpeningCoverProps) {
                 'radial-gradient(circle at 35% 30%, #FFF8E6 0%, #E7CE8E 56%, #C49A45 100%)',
             }}
           >
-            {/* Delicate lotus emblem */}
             <svg width="34" height="24" viewBox="0 0 68 48" aria-hidden="true" className="mb-0.5">
-              <path
-                d="M34,4 C40,16 42,28 34,36 C26,28 28,16 34,4 Z"
-                fill="#7A1828"
-              />
-              <path
-                d="M22,12 C28,18 32,26 32,36 C22,32 18,22 22,12 Z"
-                fill="#9B2235"
-              />
-              <path
-                d="M46,12 C40,18 36,26 36,36 C46,32 50,22 46,12 Z"
-                fill="#9B2235"
-              />
+              <path d="M34,4 C40,16 42,28 34,36 C26,28 28,16 34,4 Z" fill="#7A1828" />
+              <path d="M22,12 C28,18 32,26 32,36 C22,32 18,22 22,12 Z" fill="#9B2235" />
+              <path d="M46,12 C40,18 36,26 36,36 C46,32 50,22 46,12 Z" fill="#9B2235" />
               <path d="M12,26 Q22,28 30,38 Q18,38 12,26 Z" fill="#7A1828" opacity="0.82" />
               <path d="M56,26 Q46,28 38,38 Q50,38 56,26 Z" fill="#7A1828" opacity="0.82" />
             </svg>

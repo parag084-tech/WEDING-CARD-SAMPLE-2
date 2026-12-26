@@ -17,7 +17,6 @@ interface ParticleCanvasProps {
   paused: boolean;
 }
 
-// Soft romantic rose, ivory jasmine, blush, and antique gold-leaf flakes (no Diwali embers)
 const PETAL_COLORS = ['#E8A8A8', '#D98F9A', '#F3D7B3', '#C9A14A', '#FFFBF2', '#E8B8A4'];
 
 function createPetal(width: number, height: number, randomY: boolean): Petal {
@@ -84,7 +83,6 @@ export function ParticleCanvas({ paused }: ParticleCanvasProps) {
           ctx.globalAlpha = p.alpha;
           ctx.fillStyle = p.color;
           ctx.beginPath();
-          // Soft teardrop rose petal silhouette
           ctx.ellipse(0, 0, p.r * 1.35, p.r * 0.68, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
