@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #fffbf2;
+  --silk: #faf2e4;
+  --sandalwood: #f0e1c9;
+  --maroon: #7a1828;
+  --maroon-deep: #56101c;
+  --gold: #c49a45;
+  --gold-light: #ebd295;
+  --gold-dark: #8c6623;
+  --blush: #e8b8b0;
+  --emerald: #2b5b40;
+  --ink-dark: #2c1618;
+  --ink-muted: #6c4a43;
+  --font-head: 'Noto Serif Gujarati', serif;
+  --font-body: 'Hind Vadodara', sans-serif;
+  --font-display: 'Cormorant Garamond', serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    background: radial-gradient(circle at 50% 18%, #f6ead6 0%, #e6cfb6 54%, #caa98c 100%);
+    color: var(--ink-dark);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--maroon);
+    outline-offset: 2px;
+  }
+}
+
+.font-guj-head {
+  font-family: var(--font-head);
+}
+
+.font-guj-body {
+  font-family: var(--font-body);
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+/* ==========================================================================
+   GPU COMPOSITOR-ONLY WEDDING ANIMATIONS (transform / opacity only)
+   ========================================================================== */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinSlowReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sealPulse {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes breatheSoft {
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.95;
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes haldiBreathe {
+  0%,
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.055) translate3d(0, -1.2%, 0);
+  }
+}
+
+@keyframes garbaDance {
+  0%,
+  100% {
+    transform: translate3d(-2px, 0, 0) rotate(-2.4deg) scale(1);
+  }
+  25% {
+    transform: translate3d(0, -5px, 0) rotate(0deg) scale(1.025);
+  }
+  50% {
+    transform: translate3d(2px, 0, 0) rotate(2.4deg) scale(1);
+  }
+  75% {
+    transform: translate3d(0, -4px, 0) rotate(0deg) scale(1.02);
+  }
+}
+
+@keyframes laganSettle {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.035) translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes frameGlowPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes cardShimmer {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  42%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes petalAmbient {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(8px, 12px, 0) rotate(16deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes secondTick {
+  0% {
+    transform: scale(1.12);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes soundBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 46s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinSlowReverse 36s linear infinite;
+}
+
+.animate-spin-medium {
+  animation: spinSlow 24s linear infinite;
+}
+
+.animate-seal-pulse {
+  animation: sealPulse 2.4s ease-out infinite;
+}
+
+.animate-seal-pulse-delayed {
+  animation: sealPulse 2.4s ease-out 1.2s infinite;
+}
+
+.animate-breathe-soft {
+  animation: breatheSoft 3.8s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: cardShimmer 5.2s ease-in-out infinite;
+}
+
+.animate-petal-ambient {
+  animation: petalAmbient var(--tw-dur, 4.8s) ease-in-out var(--tw-delay, 0s) infinite;
+}
+
+.animate-second-tick {
+  animation: secondTick 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progressFill var(--scene-dur, 8000ms) linear forwards;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-haldi-breathe {
+  animation: haldiBreathe 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-garba-dance {
+  animation: garbaDance 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-lagan-settle {
+  animation: laganSettle 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-frame-glow {
+  animation: frameGlowPulse 3.4s ease-in-out infinite;
+}
+
+.animate-sound-bar-1 {
+  transform-origin: bottom center;
+  animation: soundBar 0.85s ease-in-out infinite;
+}
+
+.animate-sound-bar-2 {
+  transform-origin: bottom center;
+  animation: soundBar 0.85s ease-in-out 0.25s infinite;
+}
+
+.animate-sound-bar-3 {
+  transform-origin: bottom center;
+  animation: soundBar 0.85s ease-in-out 0.48s infinite;
+}
+
+.scene-inactive *,
+.scene-inactive *::before,
+.scene-inactive *::after {
+  animation-play-state: paused !important;
+}
+
+/* Staggered scene entrance reveal (GPU-only) */
+.scene-reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.98);
+  transition:
+    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.scene-active .scene-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-d1 {
+  transition-delay: 80ms;
+}
+.reveal-d2 {
+  transition-delay: 190ms;
+}
+.reveal-d3 {
+  transition-delay: 300ms;
+}
+.reveal-d4 {
+  transition-delay: 420ms;
+}
+
+/* Royal Silk Kankotri Doors */
+.kankotri-door {
+  transition: transform 0.78s cubic-bezier(0.7, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.kankotri-open .kankotri-door-left {
+  transform: translate3d(-102%, 0, 0);
+}
+
+.kankotri-open .kankotri-door-right {
+  transform: translate3d(102%, 0, 0);
+}
+
+/* Sample Logo watermark ribbon — soft maroon-gold for ivory wedding stationery */
+.sample-watermark-line {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 3.4px;
+  color: rgba(122, 24, 40, 0.14);
+  white-space: nowrap;
+  transform: rotate(-32deg);
+  border-top: 1px dashed rgba(196, 154, 69, 0.34);
+  border-bottom: 1px dashed rgba(196, 154, 69, 0.34);
+  padding: 5px 22px;
+}
+
+/* 9:16 Stage responsive sizing */
+.stage-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: var(--ivory);
+  overflow: hidden;
+  box-shadow:
+    0 24px 70px rgba(90, 42, 34, 0.28),
+    0 0 0 1px rgba(196, 154, 69, 0.55),
+    0 0 0 5px rgba(255, 251, 242, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

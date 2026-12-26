@@ -1,0 +1,6 @@
+{
+  "name": "UTSAV — Celestial Diya Invitation Studio",
+  "description": "Create, customize, preview, and export animated 9:16 Gujarati digital wedding invitations (Kankotri) with live editing, RSVP, and clean HTML export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
